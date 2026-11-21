@@ -675,7 +675,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   // Import Finances na aba do desafio; &entrar= diz qual botão a pessoa tocou na vitrine (a janela de conta abre em "Criar conta" ou "Já tenho conta")
   function linkDoSite(modo) { return FINANCES_DESAFIO + '&entrar=' + (modo === 'signup' ? 'signup' : 'login'); }
   function pedirLogin(modo) {
-    if (!NO_WIX) { window.top.location.href = linkDoSite(modo); return; }
+    if (!NO_WIX) {
+      if (S.saindo) return; S.saindo = true;
+      try { if (window.ttq) window.ttq.track('ClickButton', { content_name: modo === 'signup' ? 'criar_conta' : 'ja_tenho_conta' }); } catch (e) { /* pixel bloqueado: segue sem medir */ }
+      setTimeout(function () { window.top.location.href = linkDoSite(modo); }, 250);
+      setTimeout(function () { S.saindo = false; }, 4000);
+      return;
+    }
     if (S.entrando) return;
     S.entrando = true; S.notaTrava = ''; S.erroTrava = '';
     marcarBotoesLogin();
