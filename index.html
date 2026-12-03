@@ -296,6 +296,16 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
+  .metas-vitrine{margin:18px 0 6px}
+  .metas-vitrine .seletor-chips{list-style:none;margin:0;padding:0;gap:8px}
+  .metas-vitrine .sel{padding:10px 10px 12px;border-radius:12px}
+  .metas-vitrine .sel b{font-size:15px}
+  .metas-vitrine .sel small{font-size:10.5px}
+  .metas-vitrine .sel-atual{border-color:var(--green);background:var(--green-dim)}
+  .metas-vitrine .outras{margin:12px 0 0}
+  @media (min-width:861px) and (max-width:1100px){.metas-vitrine .seletor-chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:599px){.metas-vitrine .seletor-chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:380px){.metas-vitrine .sel{padding:9px 7px 10px}.metas-vitrine .sel b{font-size:14px}.metas-vitrine .sel small{font-size:10px;white-space:normal}}
 </style>
 <!-- TikTok Pixel Code Start -->
 <script>
@@ -333,9 +343,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap hero">
     <div>
       <span class="selo-topo"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Desafio Import Money · 2027</span>
-      <h1 id="d-h1">Junte <em>R$&nbsp;50 mil</em> até o fim de 2027</h1>
-      <p class="lead" id="d-lead">Uma tabela com <b>198 valores, de R$&nbsp;10 a R$&nbsp;500</b>. Guardou o valor de uma casinha? Toque nela para marcar. A barra mostra quanto você já juntou e quanto falta.</p>
-      <p class="outras" id="d-outras" hidden>Também há as metas de <b>R$&nbsp;20, 30, 70 e 100&nbsp;mil</b>: você escolhe depois de entrar.</p>
+      <h1 id="d-h1">Desafio 2027: de <em>R$&nbsp;20&nbsp;mil</em> a <em>R$&nbsp;100&nbsp;mil</em></h1>
+      <p class="lead" id="d-lead">Escolha a sua meta e vá marcando cada valor que guardar até o fim de 2027. Guardou o valor de uma casinha? Toque nela para marcar: a barra mostra quanto você já juntou e quanto falta.</p>
+      <div class="metas-vitrine">
+        <span class="seletor-tit" id="metas-tit">Metas do Desafio 2027</span>
+        <ul class="seletor-chips" aria-labelledby="metas-tit">
+          <li class="sel"><b>R$&nbsp;20 mil</b><small>R$&nbsp;4 em R$&nbsp;4</small></li>
+          <li class="sel"><b>R$&nbsp;30 mil</b><small>R$&nbsp;6 em R$&nbsp;6</small></li>
+          <li class="sel sel-atual" aria-current="true"><b>R$&nbsp;50 mil</b><small>R$&nbsp;10 em R$&nbsp;10</small></li>
+          <li class="sel"><b>R$&nbsp;70 mil</b><small>R$&nbsp;14 em R$&nbsp;14</small></li>
+          <li class="sel"><b>R$&nbsp;100 mil</b><small>R$&nbsp;20 em R$&nbsp;20</small></li>
+        </ul>
+        <p class="outras" id="d-outras">Você escolhe a meta ao entrar no Import Finances. A tabela abaixo é a do desafio de <b>R$&nbsp;50 mil</b>, em destaque.</p>
+      </div>
       <div class="fatos">
         <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><b id="d-f1">R$&nbsp;50.000</b><small>objetivo final</small></div>
         <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b>198</b><small id="d-f2">depósitos de R$&nbsp;10 a R$&nbsp;500</small></div>
