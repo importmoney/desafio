@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desafio R$ 50 mil até 2027 | Import Money</title>
-<meta name="description" content="Junte R$ 50.000 até o fim de 2027 com uma tabela de 198 depósitos de R$ 10 a R$ 500. Marque cada valor guardado e acompanhe a barra de progresso. É grátis.">
+<title>Desafio 2027: de R$ 20 mil a R$ 100 mil | Import Money</title>
+<meta name="description" content="Desafio 2027: escolha a meta (R$ 20, 30, 50, 70 ou 100 mil), marque cada valor que guardar até o fim de 2027 e acompanhe a barra de progresso. É grátis.">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://desafio.importmoney.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://desafio.importmoney.com/">
-<meta property="og:title" content="Desafio R$ 50 mil até 2027 | Import Money">
-<meta property="og:description" content="Junte R$ 50.000 até o fim de 2027 com uma tabela de 198 depósitos de R$ 10 a R$ 500. Marque cada valor guardado e acompanhe a barra de progresso. É grátis.">
+<meta property="og:title" content="Desafio 2027: de R$ 20 mil a R$ 100 mil | Import Money">
+<meta property="og:description" content="Desafio 2027: escolha a meta (R$ 20, 30, 50, 70 ou 100 mil), marque cada valor que guardar até o fim de 2027 e acompanhe a barra de progresso. É grátis.">
 <meta property="og:image" content="https://desafio.importmoney.com/compartilhar.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <!--
-  DESAFIO R$ 50 MIL — VITRINE (página rápida, fora do Wix): https://desafio.importmoney.com/ (GitHub Pages, repo importmoney/desafio)
+  DESAFIO 2027 (R$ 50 MIL NA VITRINE) — VITRINE (página rápida, fora do Wix): https://desafio.importmoney.com/ (GitHub Pages, repo importmoney/desafio)
   Gerada por "Desafio 50 mil/_desenvolvimento/build-vitrine.mjs" a partir de desafio-50-mil.html: não edite aqui.
   A tabela fica travada; "Criar conta grátis" / "Já tenho conta" levam à página do Wix (/desafio-50-mil), onde ficam o login e a tabela salva.
 -->
@@ -53,6 +53,8 @@
   h1 em{font-style:normal;color:var(--green)}
   .lead{font-size:17px;color:var(--text2);max-width:560px}
   .lead b{color:var(--text)}
+  .outras{font-size:14px;color:var(--text2);max-width:560px;margin:10px 0 0}
+  .outras b{color:var(--text)}
   .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
   .fato{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
   .fato .ic{color:var(--green);font-size:18px;margin-bottom:6px;display:block}
@@ -77,6 +79,21 @@
   .btn-s:hover{border-color:var(--green)}
   .btn:focus-visible,.aba:focus-visible,.ad:focus-visible{outline:2px solid var(--green);outline-offset:3px}
   .btn[aria-busy="true"]{opacity:.65;cursor:wait}
+
+  /* ── Escolha do desafio (só dentro do Import Finances: o app avisa com <meta name="d50-app">) ─── */
+  .seletor-box{margin:0 0 26px}
+  .seletor-box[hidden]{display:none}
+  .seletor-tit{display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.9px;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+  .seletor-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .sel{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:12px 14px 15px;line-height:1.25;overflow:hidden;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .sel b{font-size:17px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .sel small{font-size:12px;color:var(--text3);white-space:nowrap}
+  .sel-barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:#17221d}
+  .sel-barra>span{display:block;height:100%;width:0;background:var(--green)}
+  @media (hover:hover){.sel:not(:disabled):hover{border-color:var(--green)}}
+  .sel[aria-pressed="true"]{border-color:var(--green);background:var(--green-dim)}
+  .sel:disabled{opacity:.55;cursor:default}
+  .sel:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 
   /* ── Cartão de progresso ────────────────────────────── */
   .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:var(--radius)}
@@ -233,6 +250,11 @@
     .topo{padding:26px 0 18px}
     h1{font-size:30px;letter-spacing:-.9px;margin:14px 0 10px}
     .lead{font-size:15.5px}
+    .seletor-box{margin-bottom:20px}
+    .seletor-chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .sel{padding:10px 11px 13px}
+    .sel b{font-size:15px}
+    .sel small{font-size:11px}
     .fatos{gap:8px;margin:18px 0}
     .fato{padding:10px}
     .fato b{font-size:15px}
@@ -304,14 +326,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <div id="raiz">
 <header class="topo">
+  <div class="wrap seletor-box" id="seletor-box" hidden>
+    <span class="seletor-tit" id="seletor-tit">Escolha o seu desafio</span>
+    <div class="seletor-chips" id="seletor" role="group" aria-labelledby="seletor-tit"></div>
+  </div>
   <div class="wrap hero">
     <div>
       <span class="selo-topo"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Desafio Import Money · 2027</span>
-      <h1>Junte <em>R$&nbsp;50 mil</em> até o fim de 2027</h1>
-      <p class="lead">Uma tabela com <b>198 valores, de R$&nbsp;10 a R$&nbsp;500</b>. Guardou o valor de uma casinha? Toque nela para marcar. A barra mostra quanto você já juntou e quanto falta.</p>
+      <h1 id="d-h1">Junte <em>R$&nbsp;50 mil</em> até o fim de 2027</h1>
+      <p class="lead" id="d-lead">Uma tabela com <b>198 valores, de R$&nbsp;10 a R$&nbsp;500</b>. Guardou o valor de uma casinha? Toque nela para marcar. A barra mostra quanto você já juntou e quanto falta.</p>
+      <p class="outras" id="d-outras" hidden>Também há as metas de <b>R$&nbsp;20, 30, 70 e 100&nbsp;mil</b>: você escolhe depois de entrar.</p>
       <div class="fatos">
-        <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><b>R$&nbsp;50.000</b><small>objetivo final</small></div>
-        <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b>198</b><small>depósitos de R$&nbsp;10 a R$&nbsp;500</small></div>
+        <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><b id="d-f1">R$&nbsp;50.000</b><small>objetivo final</small></div>
+        <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b>198</b><small id="d-f2">depósitos de R$&nbsp;10 a R$&nbsp;500</small></div>
         <div class="fato"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><b>dez/2027</b><small>prazo do desafio</small></div>
       </div>
       <ol class="passos">
@@ -329,8 +356,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     </div>
 
     <aside class="card progresso" id="progresso" aria-labelledby="prog-tit">
-      <div class="prog-topo"><h2 id="prog-tit">Seu progresso</h2><span class="chip">Meta R$&nbsp;50 mil</span></div>
-      <div class="prog-valor"><strong id="p-guardado">R$&nbsp;0</strong><span>de R$&nbsp;50.000</span></div>
+      <div class="prog-topo"><h2 id="prog-tit">Seu progresso</h2><span class="chip" id="d-chip">Meta R$&nbsp;50 mil</span></div>
+      <div class="prog-valor"><strong id="p-guardado">R$&nbsp;0</strong><span id="d-de">de R$&nbsp;50.000</span></div>
       <div class="barra" id="p-barra" role="progressbar" aria-label="Progresso do desafio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="p-fill"></span></div>
       <div class="prog-pct"><b id="p-pct">0% concluído</b><span id="p-falta">Falta R$&nbsp;50.000</span></div>
       <div class="prog-nums">
@@ -345,7 +372,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
       <div class="festa" id="festa">
         <b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Desafio concluído!</b>
-        <span>Você marcou as 198 casinhas e juntou R$&nbsp;50.000. Parabéns pela disciplina!</span>
+        <span id="d-festa">Você marcou as 198 casinhas e juntou R$&nbsp;50.000. Parabéns pela disciplina!</span>
       </div>
       <p class="prog-aviso" id="p-aviso"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span id="p-aviso-txt">Entre na sua conta para começar a marcar a sua tabela.</span></p>
     </aside>
@@ -357,7 +384,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="tab-cab">
       <div>
         <h2 id="tab-tit">Sua tabela do desafio</h2>
-        <p>Quatro rodadas de R$&nbsp;10 em R$&nbsp;10. Marque em qualquer ordem.</p>
+        <p id="d-tab-sub">Quatro rodadas de R$&nbsp;10 em R$&nbsp;10. Marque em qualquer ordem.</p>
       </div>
       <div class="legenda" aria-hidden="true"><span><i class="lg a"></i>A guardar</span><span><i class="lg g"></i>Guardado</span></div>
     </div>
@@ -389,11 +416,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <div class="qa"><h3>Quanto preciso guardar por mês?</h3><p>Depende de quando você começa. O quadro "Seu progresso" divide o que falta pelos meses até dezembro de 2027 e mostra a meta do mês, que se ajusta conforme você avança.</p></div>
       <div class="qa"><h3>E se eu marcar uma casinha errada?</h3><p>Toque de novo nela para desmarcar. A barra de progresso volta na hora.</p></div>
       <div class="qa"><h3>Onde fica salvo o meu progresso?</h3><p>Na sua conta da Import Money. Entre com o mesmo e-mail no celular ou no computador e a tabela aparece do jeito que você deixou.</p></div>
-      <div class="qa"><h3>Por que as rodadas 3 e 4 vão até R$&nbsp;490?</h3><p>Para a soma fechar em R$&nbsp;50.000 exatos: duas rodadas de R$&nbsp;10 a R$&nbsp;500 (R$&nbsp;12.750 cada) e duas de R$&nbsp;10 a R$&nbsp;490 (R$&nbsp;12.250 cada).</p></div>
+      <div class="qa"><h3 id="d-faq-q">Por que as rodadas 3 e 4 vão até R$&nbsp;490?</h3><p id="d-faq-a">Para a soma fechar em R$&nbsp;50.000 exatos: duas rodadas de R$&nbsp;10 a R$&nbsp;500 (R$&nbsp;12.750 cada) e duas de R$&nbsp;10 a R$&nbsp;490 (R$&nbsp;12.250 cada).</p></div>
       <div class="qa"><h3>O desafio é gratuito?</h3><p>Sim. Basta criar a sua conta grátis na Import Money. O desafio fica numa aba do Import Finances, que tem plano gratuito, e o seu progresso fica salvo na conta.</p></div>
     </div>
   </section>
-  <p class="wrap rodape">O Desafio R$&nbsp;50 mil é uma ferramenta de organização para guardar dinheiro. Não é recomendação de investimento.</p>
+  <p class="wrap rodape" id="d-rodape">O Desafio R$&nbsp;50 mil é uma ferramenta de organização para guardar dinheiro. Não é recomendação de investimento.</p>
 </main>
 </div>
 <div class="sr" aria-live="polite" id="anuncio"></div>
@@ -403,36 +430,54 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   'use strict';
 
   // ── Configuração ────────────────────────────────────────────────────
-  var META = 50000;
+  var META = 50000;                                // meta do desafio que está na tela (muda em escolherDesafio)
   var PRAZO_ANO = 2027, PRAZO_MES = 12;            // o desafio vai até dezembro de 2027 (inclusive)
   var VERSAO_TABELA = '4r-50k';                    // muda só se a tabela mudar (o backend recusa outra versão)
-  var RODADAS = [50, 50, 49, 49];                  // casinhas por rodada (R$ 10 em R$ 10): 12.750 + 12.750 + 12.250 + 12.250
+  var RODADAS = [50, 50, 49, 49];                  // casinhas por rodada: 1 × passo, 2 × passo … (a soma dos "k" é 5.000)
+  // Desafios (03/12/2026, só dentro do Import Finances): todos têm a MESMA tabela de 198 casinhas; o passo é o valor da casinha 1 e a
+  // casinha k vale k × passo, então a soma é 5.000 × passo: R$ 20 mil (passo 4), 30 mil (6), 50 mil (10, o original), 70 mil (14), 100 mil (20).
+  // Fora do app (a página /desafio-50-mil e a vitrine) só existe o de R$ 50 mil, como sempre.
+  var DESAFIOS = [
+    { id: '20k', meta: 20000, passo: 4, mil: '20 mil' },
+    { id: '30k', meta: 30000, passo: 6, mil: '30 mil' },
+    { id: '50k', meta: 50000, passo: 10, mil: '50 mil' },
+    { id: '70k', meta: 70000, passo: 14, mil: '70 mil' },
+    { id: '100k', meta: 100000, passo: 20, mil: '100 mil' }
+  ];
+  var ID_PRINCIPAL = '50k';                        // o original: fica em "m" do estado; os outros ficam em "o" (ver serializar)
+  var DENTRO_DO_APP = !!document.querySelector('meta[name="d50-app"]'); // o build do app põe esta marca: só lá aparece a escolha do desafio
+  var DES = DESAFIOS[2];                           // o desafio que está na tela
   var FINANCES_DESAFIO = 'https://www.importmoney.com/import-finances?aba=desafio'; // a plataforma, direto na aba do desafio
   var LINK_FINANCES = 'https://financas.importmoney.com/';
   var LINK_MONEY = 'https://invest.importmoney.com/';
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   // ── A tabela ────────────────────────────────────────────────────────
-  var CELULAS = [], RODS = [];
-  (function () {
+  var CELULAS = [], RODS = [], SOMA = 0;
+  function construirTabela(passo) {
     var i = 0;
+    CELULAS = []; RODS = [];
     RODADAS.forEach(function (n, r) {
       var rod = { r: r, n: n, total: 0, cel: [] };
       for (var k = 1; k <= n; k++) {
-        var c = { i: i++, r: r, valor: k * 10, el: null };
+        var c = { i: i++, r: r, k: k, valor: k * passo, el: null };
         CELULAS.push(c); rod.cel.push(c); rod.total += c.valor;
       }
       RODS.push(rod);
     });
-  })();
-  var SOMA = CELULAS.reduce(function (s, c) { return s + c.valor; }, 0);
-  if (SOMA !== META) console.error('[Desafio] a tabela soma ' + SOMA + ', não ' + META);
+    SOMA = CELULAS.reduce(function (s, c) { return s + c.valor; }, 0);
+    if (SOMA !== META) console.error('[Desafio] a tabela soma ' + SOMA + ', não ' + META);
+  }
+  construirTabela(DES.passo);
+  var TOTAL_CASINHAS = CELULAS.length;                  // 198, igual nos 5 desafios
+  function achar(id) { for (var q = 0; q < DESAFIOS.length; q++) { if (DESAFIOS[q].id === id) return DESAFIOS[q]; } return null; }
 
   // ── Estado ──────────────────────────────────────────────────────────
   var NO_WIX = window.parent !== window;
   var S = {
     fase: 'carregando',     // carregando | visitante | erro | semresposta | fora | pronto
-    marcados: new Map(),    // índice da casinha → 'aaaa-mm-dd' (dia em que foi marcada)
+    marcadosPor: {},        // id do desafio → Map (índice da casinha → 'aaaa-mm-dd', o dia em que foi marcada)
+    marcados: new Map(),    // as marcações do desafio que está na tela (o mesmo Map de marcadosPor[DES.id])
     nome: '', membro: '', demo: false,
     velo: false, entrando: false, janelaLogin: 0, tentLogin: 0,
     versaoLocal: 0, versaoSalva: 0, aba: 0, erroTrava: '', notaTrava: ''
@@ -456,34 +501,72 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   function anunciar(t) { var a = $('anuncio'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); }
 
   // ── Salvar / ler o estado ───────────────────────────────────────────
-  function serializar() {
+  // {"v":1,"t":"4r-50k","m":{índice:"aaaa-mm-dd"}}  só o desafio de R$ 50 mil (o formato de sempre; quem não está no app só manda isto,
+  //                                                 e o servidor mantém os outros desafios que já estavam salvos)
+  // {"v":2,…,"m":{…},"o":{"20k":{"m":{…}}}}        o app manda TUDO: o de R$ 50 mil em "m" e os outros em "o" (só os que têm casinha marcada)
+  function mapaParaObjeto(mapa) {
     var m = {};
-    Array.from(S.marcados.keys()).sort(function (a, b) { return a - b; }).forEach(function (i) { m[i] = S.marcados.get(i); });
-    return JSON.stringify({ v: 1, t: VERSAO_TABELA, m: m });
+    Array.from(mapa.keys()).sort(function (a, b) { return a - b; }).forEach(function (i) { m[i] = mapa.get(i); });
+    return m;
   }
-  function lerEstado(texto) {
+  function marcadosDe(id) { return S.marcadosPor[id] || (S.marcadosPor[id] = new Map()); }
+  function serializar() {
+    var m = mapaParaObjeto(marcadosDe(ID_PRINCIPAL));
+    if (!DENTRO_DO_APP) return JSON.stringify({ v: 1, t: VERSAO_TABELA, m: m });
+    var o = {};
+    DESAFIOS.forEach(function (d) {
+      if (d.id !== ID_PRINCIPAL && marcadosDe(d.id).size) o[d.id] = { m: mapaParaObjeto(marcadosDe(d.id)) };
+    });
+    return JSON.stringify({ v: 2, t: VERSAO_TABELA, m: m, o: o });
+  }
+  function lerMapa(obj) {
     var mapa = new Map();
-    if (!texto) return mapa;
-    try {
-      var o = JSON.parse(texto);
-      if (!o || typeof o.m !== 'object' || (o.t && o.t !== VERSAO_TABELA)) return mapa;
-      Object.keys(o.m).forEach(function (k) {
-        var i = Number(k), d = o.m[k];
-        if (Number.isInteger(i) && i >= 0 && i < CELULAS.length && typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) mapa.set(i, d);
-      });
-    } catch (e) { /* estado ilegível = tabela vazia */ }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return mapa;
+    Object.keys(obj).forEach(function (k) {
+      var i = Number(k), d = obj[k];
+      if (Number.isInteger(i) && i >= 0 && i < TOTAL_CASINHAS && typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) mapa.set(i, d);
+    });
     return mapa;
   }
+  // o texto salvo → { '20k': Map, … } (sempre com todos os desafios; texto ilegível ou vazio = tudo vazio)
+  function lerTudo(texto) {
+    var por = {};
+    DESAFIOS.forEach(function (d) { por[d.id] = new Map(); });
+    if (!texto) return por;
+    try {
+      var o = JSON.parse(texto);
+      if (!o || typeof o.m !== 'object' || (o.t && o.t !== VERSAO_TABELA)) return por;
+      por[ID_PRINCIPAL] = lerMapa(o.m);
+      if (o.o && typeof o.o === 'object' && !Array.isArray(o.o)) {
+        DESAFIOS.forEach(function (d) {
+          if (d.id !== ID_PRINCIPAL && Object.prototype.hasOwnProperty.call(o.o, d.id) && o.o[d.id]) por[d.id] = lerMapa(o.o[d.id].m);
+        });
+      }
+    } catch (e) { /* estado ilegível = tabela vazia */ }
+    return por;
+  }
+  // quanto vale um conjunto de casinhas marcadas de um desafio (a casinha i vale o "k" dela vezes o passo do desafio)
+  function valorDe(d, mapa) { var t = 0; mapa.forEach(function (_, i) { t += CELULAS[i].k * d.passo; }); return t; }
+  // o desafio que abre primeiro: o da marcação mais recente (sem nenhuma marcação, o de R$ 50 mil)
+  function desafioMaisRecente() {
+    if (!DENTRO_DO_APP) return ID_PRINCIPAL;
+    var melhor = ID_PRINCIPAL, dia = '';
+    DESAFIOS.forEach(function (d) {
+      marcadosDe(d.id).forEach(function (data) { if (data > dia) { dia = data; melhor = d.id; } });
+    });
+    return melhor;
+  }
 
-  // ── Montar a tabela (uma vez) ───────────────────────────────────────
+  // ── Montar a tabela (de novo a cada troca de desafio) ───────────────
   function montar() {
     var cont = $('rodadas'), abas = $('abas');
+    cont.innerHTML = ''; abas.innerHTML = '';
     RODS.forEach(function (rod) {
       var sec = document.createElement('div');
       sec.className = 'rodada'; sec.id = 'rod-' + rod.r;
       sec.innerHTML =
         '<div class="rod-cab"><h3>Rodada ' + (rod.r + 1) + ' <span class="ok-rod">Concluída</span></h3><b data-rv></b>' +
-        '<small>R$\u00a010 a ' + brl(rod.n * 10) + '</small><small data-rc></small></div>' +
+        '<small>' + brl(DES.passo) + ' a ' + brl(rod.n * DES.passo) + '</small><small data-rc></small></div>' +
         '<div class="barra fina" aria-hidden="true"><span data-rf></span></div>' +
         '<div class="grade" role="group" aria-label="Rodada ' + (rod.r + 1) + '"></div>';
       var grade = sec.querySelector('.grade');
@@ -528,6 +611,60 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     return { v: v, cas: cas };
   }
 
+  // ── Escolha do desafio (só dentro do Import Finances) ───────────────
+  function milTxt(d) { return 'R$ ' + d.mil; }                       // "R$ 20 mil"
+  function passoTxt(d) { return brl(d.passo) + ' em ' + brl(d.passo); }    // "R$ 4 em R$ 4"
+  function montarSeletor() {
+    $('seletor').innerHTML = DESAFIOS.map(function (d) {
+      return '<button type="button" class="sel" data-des="' + d.id + '" aria-pressed="false" disabled>' +
+        '<b>' + milTxt(d) + '</b><small>' + passoTxt(d) + '</small><span class="sel-barra" aria-hidden="true"><span></span></span></button>';
+    }).join('');
+    $('seletor-box').hidden = false;
+  }
+  function atualizarSeletor() {
+    DESAFIOS.forEach(function (d) {
+      var b = document.querySelector('.sel[data-des="' + d.id + '"]');
+      if (!b) return;
+      var p = valorDe(d, marcadosDe(d.id)) / d.meta;
+      b.setAttribute('aria-pressed', d.id === DES.id ? 'true' : 'false');
+      b.disabled = S.fase !== 'pronto';
+      b.querySelector('.sel-barra>span').style.width = (p * 100) + '%';
+      b.setAttribute('aria-label', 'Desafio ' + milTxt(d) + ', ' + passoTxt(d) + ', ' + pctTxt(p) + ' concluído');
+    });
+  }
+  // os textos da página que citam a meta, o valor da casinha ou o total (para o de R$ 50 mil saem iguais aos do HTML)
+  function aplicarTextos() {
+    var d = DES, p = d.passo, topo = 50 * p, fim = 49 * p;
+    $('d-h1').innerHTML = 'Junte <em>' + milTxt(d) + '</em> até o fim de 2027';
+    $('d-lead').innerHTML = 'Uma tabela com <b>' + TOTAL_CASINHAS + ' valores, de ' + brl(p) + ' a ' + brl(topo) + '</b>. Guardou o valor de uma casinha? Toque nela para marcar. A barra mostra quanto você já juntou e quanto falta.';
+    $('d-f1').textContent = brl(d.meta);
+    $('d-f2').textContent = 'depósitos de ' + brl(p) + ' a ' + brl(topo);
+    $('d-chip').textContent = 'Meta ' + milTxt(d);
+    $('d-de').textContent = 'de ' + brl(d.meta);
+    $('d-festa').textContent = 'Você marcou as ' + TOTAL_CASINHAS + ' casinhas e juntou ' + brl(d.meta) + '. Parabéns pela disciplina!';
+    $('d-tab-sub').textContent = 'Quatro rodadas de ' + passoTxt(d) + '. Marque em qualquer ordem.';
+    $('d-rodape').textContent = 'O Desafio ' + milTxt(d) + ' é uma ferramenta de organização para guardar dinheiro. Não é recomendação de investimento.';
+    var grande = brl(1275 * p), pequena = brl(1225 * p);                    // soma de uma rodada de 50 e de uma de 49 casinhas
+    if (d.id === ID_PRINCIPAL) {
+      $('d-faq-q').textContent = 'Por que as rodadas 3 e 4 vão até ' + brl(fim) + '?';
+      $('d-faq-a').textContent = 'Para a soma fechar em ' + brl(d.meta) + ' exatos: duas rodadas de ' + brl(p) + ' a ' + brl(topo) + ' (' + grande + ' cada) e duas de ' + brl(p) + ' a ' + brl(fim) + ' (' + pequena + ' cada).';
+    } else {
+      $('d-faq-q').textContent = 'Por que as casinhas são de ' + passoTxt(d) + '?';
+      $('d-faq-a').textContent = 'Para a soma fechar em ' + brl(d.meta) + ' exatos. A tabela é a mesma do desafio de R$ 50 mil, com os valores ajustados: duas rodadas de ' + brl(p) + ' a ' + brl(topo) + ' (' + grande + ' cada) e duas de ' + brl(p) + ' a ' + brl(fim) + ' (' + pequena + ' cada).';
+    }
+  }
+  // põe um desafio na tela: refaz a tabela com os valores dele e mostra as marcações dele (cada desafio tem as suas)
+  function escolherDesafio(id) {
+    var d = achar(id) || achar(ID_PRINCIPAL);
+    DES = d; META = d.meta;
+    construirTabela(d.passo);
+    S.marcados = marcadosDe(d.id);
+    montar();
+    if (DENTRO_DO_APP) aplicarTextos();
+    escolherAba(primeiraAbaAberta());
+    atualizar();
+  }
+
   // ── Atualizar a tela ────────────────────────────────────────────────
   function atualizar() {
     var total = 0, rodFeitas = 0;
@@ -561,6 +698,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     $('t-resumo').innerHTML = brl(total) + ' de ' + brl(SOMA) + (falta > 0 ? '<span class="tf"> · falta ' + brl(falta) + '</span>' : '');
     raiz.classList.toggle('completo', S.marcados.size === CELULAS.length);
     atualizarPlano(total);
+    if (DENTRO_DO_APP) atualizarSeletor();
   }
 
   // Meta do mês: o que faltava no começo do mês dividido pelos meses até dezembro de 2027 (contando o atual)
@@ -581,7 +719,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       $('m-fill').style.width = (total / SOMA * 100) + '%';
       $('m-feito').textContent = brl(noMes) + ' guardados em ' + nomeMes;
       $('m-pct').textContent = pctTxt(total / SOMA);
-      $('m-texto').innerHTML = 'O prazo de dezembro de 2027 passou, mas dá para continuar: faltam <b>' + brl(falta) + '</b> para os R$\u00a050.000.';
+      $('m-texto').innerHTML = 'O prazo de dezembro de 2027 passou, mas dá para continuar: faltam <b>' + brl(falta) + '</b> para os ' + brl(SOMA) + '.';
       return;
     }
     var faltaIni = SOMA - antes;
@@ -594,7 +732,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     $('m-pct').textContent = pctTxt(Math.min(1, noMes / meta));
     var t;
     if (noMes >= meta) t = '<b>Meta de ' + nomeMes + ' batida!</b> O que você guardar a mais diminui a meta dos próximos meses.';
-    else if (meses === 1) t = 'Último mês do desafio: guarde <b>' + brl(falta) + '</b> para fechar os R$\u00a050.000.';
+    else if (meses === 1) t = 'Último mês do desafio: guarde <b>' + brl(falta) + '</b> para fechar os ' + brl(SOMA) + '.';
     else t = 'Faltam <b>' + meses + ' meses</b> até dezembro de 2027 (contando este). Guardando cerca de <b>' + brl(meta) + ' por mês</b> (≈ ' + cas + ' casinhas), você chega lá.';
     $('m-texto').innerHTML = t;
   }
@@ -641,7 +779,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     } else if (S.fase === 'indo') {
       // o código da página está levando quem já entrou para o Import Finances (D50_IR); o link só ajuda se a troca de página não acontecer
       h = '<div class="giro" aria-hidden="true"></div><h3>Abrindo o Import Finances…</h3>' +
-        '<p>O desafio abre lá, na aba "Desafio R$ 50 mil". Só um instante.</p>' +
+        '<p>O desafio abre lá, na aba "Desafio 2027". Só um instante.</p>' +
         '<p class="trava-nota"><a href="' + FINANCES_DESAFIO + '" target="_top" style="color:var(--green)">Se não abrir sozinho, toque aqui.</a></p>';
     }
     card.innerHTML = h;
@@ -709,11 +847,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         var mesmo = membro && membro === S.membro;
         if (S.fase === 'pronto' && mesmo) break;                 // resposta repetida: nada muda
         var pendente = mesmo && S.versaoLocal !== S.versaoSalva; // marcou antes da sessão cair: mantém o que está na tela
-        if (!pendente) { S.marcados = lerEstado(m.estado); S.versaoLocal = S.versaoSalva = 0; }
+        if (!pendente) { S.marcadosPor = lerTudo(m.estado); S.versaoLocal = S.versaoSalva = 0; }
         S.membro = membro; S.nome = String(m.nome || '').slice(0, 30);
         S.fase = 'pronto'; S.entrando = false; S.erroTrava = ''; S.notaTrava = '';
-        escolherAba(primeiraAbaAberta());
-        atualizar(); mostrarTrava();
+        escolherDesafio(mesmo ? DES.id : desafioMaisRecente()); // quem volta a entrar continua no desafio que estava vendo
+        mostrarTrava();
         mostrarStatus(pendente ? 'salvando' : 'salvo');
         if (pendente) agendarSalvar(300);
         break;
@@ -753,12 +891,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   // ── Salvar na conta ─────────────────────────────────────────────────
   var timerSalvar = null, emVoo = null, tentativas = 0;
-  function mostrarStatus(tipo) {
+  function mostrarStatus(tipo, codigo) {
     var el = $('t-status');
     el.className = 'status' + (tipo === 'salvo' ? ' ok' : tipo === 'erro' ? ' erro' : '');
     if (tipo === 'salvo') el.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg>' + (S.demo ? 'Salvo neste navegador' : 'Salvo na sua conta');
     else if (tipo === 'salvando') el.textContent = 'Salvando…';
-    else if (tipo === 'erro') el.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Não salvou. Tentando de novo…';
+    else if (tipo === 'erro') el.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>' + (codigo === 'SERVIDOR_ANTIGO' ? 'O site está sendo atualizado. Tentando de novo…' : 'Não salvou. Tentando de novo…');
     else el.textContent = '';
   }
   function agendarSalvar(ms) {
@@ -777,12 +915,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       S.versaoSalva = versao; mostrarStatus('salvo'); return;
     }
     var reqId = 's' + Date.now() + Math.random().toString(36).slice(2, 7);
-    emVoo = { reqId: reqId, versao: versao, timer: setTimeout(function () { falhouSalvar(reqId, 'TEMPO'); }, 25000) };
+    // exigeNovo: este envio leva casinhas dos outros desafios; um servidor que ainda não os conhece (a resposta não traz "versao" 2)
+    // as descartaria sem avisar, então a resposta dele NÃO vale como "salvou" (a pessoa vê "tentando de novo" em vez de perder marcações)
+    emVoo = { reqId: reqId, versao: versao, exigeNovo: estado.indexOf('"o":{"') >= 0, timer: setTimeout(function () { falhouSalvar(reqId, 'TEMPO'); }, 25000) };
     enviar({ tipo: 'D50_SALVAR', reqId: reqId, estado: estado });
   }
   function respostaSalvar(m) {
     if (!emVoo || m.reqId !== emVoo.reqId) return;
     if (!m.ok) { falhouSalvar(m.reqId, m.codigo); return; }
+    if (emVoo.exigeNovo && !(Number(m.versao) >= 2)) { falhouSalvar(m.reqId, 'SERVIDOR_ANTIGO'); return; }
     clearTimeout(emVoo.timer);
     S.versaoSalva = Math.max(S.versaoSalva, emVoo.versao);
     emVoo = null; tentativas = 0;
@@ -797,7 +938,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       return;
     }
     tentativas++;
-    mostrarStatus('erro');
+    mostrarStatus('erro', codigo);
     clearTimeout(timerSalvar);
     timerSalvar = setTimeout(salvarAgora, Math.min(30000, 3000 * tentativas));
   }
@@ -818,7 +959,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     var falta = SOMA - Array.from(S.marcados.keys()).reduce(function (s, k) { return s + CELULAS[k].valor; }, 0);
     var feita = contarRodada(c.r).cas === RODS[c.r].n;
     if (S.marcados.size === CELULAS.length && !tudoAntes) {
-      anunciar('Parabéns! Você completou o desafio e juntou R$ 50.000.');
+      anunciar('Parabéns! Você completou o desafio e juntou ' + brl(SOMA) + '.');
       festejarRodada(c.r); confete(area); confete($('progresso'));
     } else if (feita && !rodAntes) {
       anunciar('Rodada ' + (c.r + 1) + ' concluída! Falta ' + brl(falta) + '.');
@@ -861,6 +1002,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   // ── Cliques ─────────────────────────────────────────────────────────
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest ? ev.target : ev.target.parentElement;
+    var sel = t.closest('.sel[data-des]');
+    if (sel) {
+      var id = sel.getAttribute('data-des');
+      if (S.fase === 'pronto' && id !== DES.id) { escolherDesafio(id); anunciar('Desafio ' + milTxt(DES) + ' aberto.'); }
+      return;
+    }
     var cel = t.closest('.cel[data-i]');
     if (cel) { alternar(Number(cel.getAttribute('data-i'))); return; }
     var aba = t.closest('[data-aba]');
@@ -971,14 +1118,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   } catch (e) { /* fica a fonte do sistema */ }
 
   // ── Começo ──────────────────────────────────────────────────────────
+  S.marcados = marcadosDe(ID_PRINCIPAL);
+  if (DENTRO_DO_APP) { montarSeletor(); aplicarTextos(); }
+  else $('d-outras').hidden = false;                  // a nota das outras metas é só para quem ainda não entrou (no app há a escolha)
   montar();
   escolherAba(0);
   if (!NO_WIX) {
     if (/[?&]demo=1\b/.test(location.search)) {
       var salvo = null;
       try { salvo = localStorage.getItem('d50-demo-v1'); } catch (e) { /* sem armazenamento */ }
-      S.demo = true; S.fase = 'pronto'; S.marcados = lerEstado(salvo);
-      escolherAba(primeiraAbaAberta());
+      S.demo = true; S.fase = 'pronto'; S.marcadosPor = lerTudo(salvo);
+      escolherDesafio(desafioMaisRecente());
       mostrarStatus('salvo');
     } else {
       S.fase = 'fora';
@@ -987,7 +1137,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   atualizar();
   mostrarTrava();
   if (NO_WIX) pedirDados();
-  window.__d50 = { S: S, CELULAS: CELULAS, SOMA: SOMA, serializar: serializar };
+  // CELULAS, SOMA e DES mudam quando se troca de desafio: por isso são lidos na hora (get), não copiados
+  window.__d50 = {
+    S: S, serializar: serializar, DESAFIOS: DESAFIOS, escolherDesafio: escolherDesafio, lerTudo: lerTudo,
+    get CELULAS() { return CELULAS; }, get SOMA() { return SOMA; }, get DES() { return DES; }
+  };
 })();
 </script>
 </body>
